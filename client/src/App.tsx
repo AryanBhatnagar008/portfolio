@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import { useHashLocation } from "wouter/use-hash-location";
 
 function Router() {
   return (
@@ -23,13 +22,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        {isGitHubPages ? (
-          <WouterRouter hook={useHashLocation}>
-            <Router />
-          </WouterRouter>
-        ) : (
+        <WouterRouter base={isGitHubPages ? "/portfolio" : ""}>
           <Router />
-        )}
+        </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );
