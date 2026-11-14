@@ -5,12 +5,15 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { getAssetUrl } from "@/lib/assets";
 
-interface EngProject {
+export interface EngProject {
   id: string;
   title: string;
   images: string[];
   notebookUrl?: string;
   posterUrl?: string;
+  presentationUrl?: string;
+  videoUrl?: string;
+  videoLabel?: string;
   duration: string;
   team: string;
   role?: string;
@@ -22,9 +25,56 @@ interface EngProject {
   results?: string[];
   materials: string[];
   skills: string[];
+  imageCaptions?: { title: string; caption: string }[];
 }
 
-const engineeringProjects: EngProject[] = [
+export const engineeringProjects: EngProject[] = [
+  {
+    id: "soft-robotic-pillow",
+    title: "Patient-Specific Soft Robotic Pillow",
+    featured: true,
+    status: "Undergraduate Research",
+    tagline: "A modular, patient-specific support system combining scan-derived geometry, reusable molds, soft foam, and embedded pneumatic actuators.",
+    images: [
+      "/assets/pillow-research/personalized-support.webp",
+      "/assets/pillow-research/actuator-iteration-05.webp",
+      "/assets/pillow-research/actuator-inflation.webp",
+      "/assets/pillow-research/profile-positive.webp",
+      "/assets/pillow-research/mold-assembly.webp",
+      "/assets/pillow-research/mold-exploded.webp",
+      "/assets/pillow-research/fabrication-setup.webp",
+      "/assets/pillow-research/system-concept.webp"
+    ],
+    duration: "Sep 2026 – Present",
+    team: "Robotic Systems for Health Lab · Stevens Institute of Technology",
+    role: "Undergraduate Researcher",
+    overview: "This research develops a soft robotic pillow that can be shaped to a person's head and neck while still being practical to fabricate. I translate scan-derived geometry into a 2D-extruded support profile, design the parametric SolidWorks molds, and iterate the casting system. The architecture separates a general 19° wedge and reusable tooling from the smaller cervical and scalp regions that actually need patient-specific geometry. Pneumatic chamber actuators are then embedded in soft foam so localized support can change without turning the entire pillow into a one-off mechanism.",
+    buildProcess: [
+      { phase: "Define what must be personalized", steps: ["Converted a full 3D head-encasing concept into a 2D sagittal profile that supports the neck and scalp without enclosing the user", "Separated the system into a general 19° wedge, a general hybrid top layer, and only the cervical/scalp regions that require scan-specific geometry", "Used this split to reduce the amount of material and tooling that must be remade for each person"] },
+      { phase: "Design reusable mold architecture", steps: ["Built parametric SolidWorks mold assemblies with modular base, wall, lid, alignment, and clamping components", "Color-coded reusable and patient-specific pieces in exploded renders so the fabrication strategy is legible", "Redesigned base plates and dimensional tolerances after foam leakage and demolding failures"] },
+      { phase: "Cast the full support geometry", steps: ["Prepared the mold with release agent and mixed FlexFoam-iT! 6 Pillow Soft at a 1:1 ratio by volume", "Secured the lid beneath a perforated metal plate to control foam expansion during the two-hour cure", "Iterated the assembly until the complete pillow geometry could be cast and demolded successfully"] },
+      { phase: "Build the hybrid actuator", steps: ["Placed a pneumatic chamber actuator inside a dedicated two-cast mold so silicone foam can surround it without blocking its air connection", "Cast one half at a time using Soma Foama 15 at a 2A:1B volume ratio; the material has a roughly 30-second pot life and expands about four times", "Aligned the tubing adapter with the mold cutout, added the back-pressure plate, cured each side, and demolded the completed foam-encapsulated actuator"] },
+      { phase: "Integrate and validate", steps: ["Bench-tested actuator inflation inside the foam body to confirm that the pneumatic chamber can create a localized support dome", "Current work is focused on integrating the hybrid modules into the personalized cervical and scalp regions", "Next validation will measure displacement, pressure response, repeatability, comfort, leakage, and durability under cyclic loading"] }
+    ],
+    results: [
+      "Achieved successful full-pillow fabrication after redesigning the mold base and dimensional tolerances to address leakage and demolding failures",
+      "Reduced the one-off portion of the design to the cervical and scalp modules while retaining a reusable wedge and mold structure",
+      "Produced a foam-encapsulated pneumatic actuator prototype with an accessible tube connection and visible localized inflation",
+      "Established a documented two-cast workflow for integrating the actuator into silicone foam"
+    ],
+    materials: ["SolidWorks", "Parametric Mold Design", "Soma Foama 15", "FlexFoam-iT! 6", "Pneumatic Actuators", "FDM 3D Printing", "Acrylic & Aluminum Tooling"],
+    skills: ["Soft Robotics", "Patient-Specific Design", "Foam Casting", "Failure Analysis", "DFM/DFA", "Rapid Prototyping"],
+    imageCaptions: [
+      { title: "Support geometry around the scan", caption: "A scan-based CAD check shows how the extruded profile supports the head and neck without enclosing the user. This is the geometry that drives the patient-specific cervical and scalp modules." },
+      { title: "Latest actuator form", caption: "Iteration 05 shows the intended physical package: a soft foam-encapsulated pneumatic actuator with clear tubing and a push-to-connect fitting left accessible for inflation and testing." },
+      { title: "Localized inflation test", caption: "The same hybrid architecture at rest and inflated. The internal chamber expands into a controlled dome while the surrounding foam keeps the actuator soft and distributes the load." },
+      { title: "2D-extruded positive", caption: "This SolidWorks positive converts a sagittal head-and-neck profile into a manufacturable support surface. It replaces the earlier full 3D enclosure with a less restrictive geometry." },
+      { title: "Reusable molding fixture", caption: "The assembled fixture uses a rigid base, modular mold walls, vertical alignment members, a perforated lid, and a metal back plate to contain foam expansion during curing." },
+      { title: "Exploded mold architecture", caption: "The exploded view makes the fabrication logic visible: blue fixture parts and metal hardware are reused, while the red scan-derived inserts are the pieces that change with the patient geometry." },
+      { title: "Full-pillow casting setup", caption: "The physical mold is assembled inside its aluminum frame with measuring cups, foam materials, and pneumatic test hardware staged nearby. The perforated plate applies distributed back pressure during cure." },
+      { title: "System-scale concept", caption: "Concept visualization—not a fabricated prototype—showing how multiple independently plumbed actuator modules could be distributed across a wedge-shaped support surface for regional pressure control." }
+    ]
+  },
   {
     id: "six-dof-arm",
     title: "6-DOF Robotic Arm",
@@ -387,6 +437,15 @@ function ImageCarousel({ images, title, onImageClick }: { images: string[], titl
   );
 }
 
+function getFigureCopy(project: EngProject, index: number) {
+  if (project.imageCaptions?.[index]) return project.imageCaptions[index];
+  const filename = project.images[index].split("/").pop()?.split("?")[0].replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+  return {
+    title: filename ? filename.replace(/\b\w/g, (letter) => letter.toUpperCase()) : `Project view ${index + 1}`,
+    caption: ""
+  };
+}
+
 export function EngineeringShowcase() {
   const [selectedProject, setSelectedProject] = useState<EngProject | null>(null);
   const [zoomImageIndex, setZoomImageIndex] = useState<number | null>(null);
@@ -420,29 +479,26 @@ export function EngineeringShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.4 }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          className="grid md:grid-cols-2 gap-6"
         >
           {[...featuredProjects, ...otherProjects].map((project) => (
             <button
               key={project.id}
               onClick={() => setSelectedProject(project)}
               data-testid={`eng-tab-${project.id}`}
-              className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 hover:border-[#45a6dd]/50 transition-all hover:shadow-[0_0_30px_rgba(69,166,221,0.18)]"
+              className="group text-left rounded-sm overflow-hidden border border-white/10 bg-secondary/20 hover:border-primary/50 transition-colors"
             >
               <img
                 src={project.images[0].startsWith('/assets/') ? getAssetUrl(project.images[0]) : project.images[0]}
                 alt={project.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full aspect-[16/10] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-              {project.featured && (
-                <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#45a6dd]/20 border border-[#45a6dd]/40 backdrop-blur-sm text-[10px] font-mono text-[#45a6dd]">
-                  <Star className="w-3 h-3 fill-[#45a6dd]" /> FEATURED
-                </span>
-              )}
-              <div className="absolute bottom-0 left-0 right-0 p-3">
-                <h3 className="font-mono text-xs font-medium text-white truncate">{project.title}</h3>
+              <div className="p-5">
+                <span className="font-mono text-xs text-primary uppercase tracking-wider">{project.status || (project.featured ? "Featured project" : "Engineering project")}</span>
+                <h3 className="font-display text-xl font-semibold text-white mt-2">{project.title}</h3>
+                <p className="text-sm text-muted-foreground mt-2 leading-relaxed line-clamp-2">{project.tagline || project.overview}</p>
+                <span className="inline-block text-sm text-primary mt-4">View project →</span>
               </div>
             </button>
           ))}
@@ -456,15 +512,23 @@ export function EngineeringShowcase() {
             
             {selectedProject && (
               <div className="flex flex-col h-screen">
-                {/* Header with Carousel and Title */}
-                <div className="flex flex-shrink-0 border-b border-white/10">
-                  {/* Image Carousel - Top Left Quarter */}
-                  <div className="w-1/3 h-56 p-4 flex-shrink-0">
-                    <ImageCarousel 
-                      images={selectedProject.images} 
-                      title={selectedProject.title}
-                      onImageClick={(idx) => setZoomImageIndex(idx)}
-                    />
+                {/* Project identity and one clear lead image */}
+                <div className="flex flex-col md:flex-row flex-shrink-0 border-b border-white/10">
+                  <div className="w-full md:w-1/3 h-48 md:h-56 p-4 flex-shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setZoomImageIndex(0)}
+                      className="relative w-full h-full overflow-hidden rounded-xl border border-white/10 bg-black/40 group"
+                    >
+                      <img
+                        src={selectedProject.images[0].startsWith('/assets/') ? getAssetUrl(selectedProject.images[0]) : selectedProject.images[0]}
+                        alt={getFigureCopy(selectedProject, 0).title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                      <span className="absolute bottom-2 left-2 px-2 py-1 rounded bg-black/70 text-[10px] font-mono text-white/80">
+                        Lead image · click to enlarge
+                      </span>
+                    </button>
                   </div>
                   
                   {/* Title and Meta */}
@@ -473,6 +537,7 @@ export function EngineeringShowcase() {
                       <div>
                         <span className="font-mono text-xs text-[#45a6dd] uppercase tracking-wider">Engineering Project</span>
                         <h3 className="font-display font-bold text-3xl text-white mt-1">{selectedProject.title}</h3>
+                        {selectedProject.tagline && <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{selectedProject.tagline}</p>}
                       </div>
                       <button
                         onClick={() => setSelectedProject(null)}
@@ -633,6 +698,55 @@ export function EngineeringShowcase() {
                       </div>
                     </div>
                   </div>
+
+                  {selectedProject.id === "battery-cold-plate" ? (
+                    <div className="mt-10 border-t border-white/10 pt-8 pb-12">
+                      <h4 className="font-display font-semibold text-2xl text-white mb-3">Research poster</h4>
+                      <p className="text-sm text-muted-foreground mb-5">The full poster presents the coolant selection, cold-plate design, and analytical and CFD results together.</p>
+                      <object data={getAssetUrl("/assets/ColdPlate_Research_Poster.pdf")} type="application/pdf" className="w-full h-[75vh] rounded-sm border border-white/10">
+                        <a className="text-primary underline" href={getAssetUrl("/assets/ColdPlate_Research_Poster.pdf")} target="_blank" rel="noopener noreferrer">Open the research poster</a>
+                      </object>
+                    </div>
+                  ) : <div className="mt-10 border-t border-white/10 pt-8 pb-12">
+                    <div className="flex items-end justify-between gap-4 mb-5">
+                      <div>
+                        <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#45a6dd]">Visual evidence</span>
+                        <h4 className="font-display font-semibold text-2xl text-white mt-1">What each image shows</h4>
+                      </div>
+                      <span className="hidden sm:block text-xs text-muted-foreground">Select any figure for the full-resolution view.</span>
+                    </div>
+                    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+                      {selectedProject.images.map((image, imageIndex) => {
+                        const figure = getFigureCopy(selectedProject, imageIndex);
+                        return (
+                          <figure key={`${image}-${imageIndex}`} className="overflow-hidden rounded-xl border border-white/10 bg-secondary/20">
+                            <button
+                              type="button"
+                              onClick={() => setZoomImageIndex(imageIndex)}
+                              className="group relative block w-full aspect-[4/3] overflow-hidden bg-black/40"
+                            >
+                              <img
+                                src={image.startsWith('/assets/') ? getAssetUrl(image) : image}
+                                alt={figure.title}
+                                loading="lazy"
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                              <span className="absolute right-2 top-2 grid place-items-center w-8 h-8 rounded-full bg-black/65 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                <ZoomIn className="w-4 h-4" />
+                              </span>
+                            </button>
+                            <figcaption className="p-4">
+                              <div className="flex items-center gap-2 mb-2">
+                                <span className="font-mono text-[10px] text-[#45a6dd]">FIG. {String(imageIndex + 1).padStart(2, "0")}</span>
+                                <h5 className="font-display font-semibold text-sm text-white">{figure.title}</h5>
+                              </div>
+                              <p className="text-xs leading-relaxed text-muted-foreground">{figure.caption}</p>
+                            </figcaption>
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  </div>}
                 </ScrollArea>
               </div>
             )}

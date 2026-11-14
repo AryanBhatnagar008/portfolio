@@ -17,12 +17,9 @@ export function Navigation() {
   }, []);
 
   const navLinks: { name: string; to: string; tab?: string }[] = [
-    { name: "About", to: "about" },
+    { name: "Projects", to: "projects" },
     { name: "Experience", to: "experience" },
     { name: "Skills", to: "skills" },
-    { name: "Engineering", to: "projects", tab: "engineering" },
-    { name: "Programming", to: "projects", tab: "programming" },
-    { name: "Design", to: "projects", tab: "design" },
   ];
 
   const openTab = (tab?: string) => {

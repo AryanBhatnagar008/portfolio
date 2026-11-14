@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { getAssetUrl } from "@/lib/assets";
 
-const programmingProjects = [
+export const programmingProjects = [
   {
     id: "vetiver",
     title: "Vetiver: AI Fragrance App",
@@ -304,14 +304,17 @@ export function ProgrammingShowcase() {
             {selectedProject && (
               <div className="flex flex-col h-screen">
                 {/* Header with Carousel and Title */}
-                <div className="flex flex-shrink-0 border-b border-white/10">
-                  {/* Image Carousel - Top Left Quarter */}
-                  <div className="w-1/3 h-56 p-4 flex-shrink-0">
-                    <ImageCarousel 
-                      images={selectedProject.images} 
-                      title={selectedProject.title}
-                      onImageClick={(idx) => setZoomImageIndex(idx)}
-                    />
+                <div className="flex flex-col md:flex-row flex-shrink-0 border-b border-white/10">
+                  {/* One lead image; the explanation lives with the project */}
+                  <div className="w-full md:w-1/3 h-48 md:h-56 p-4 flex-shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setZoomImageIndex(0)}
+                      className="relative w-full h-full overflow-hidden rounded-xl border border-white/10 bg-black/40 group"
+                    >
+                      <img src={selectedProject.images[0]} alt={`${selectedProject.title} interface`} className="w-full h-full object-cover" />
+                      <span className="absolute bottom-2 left-2 px-2 py-1 rounded bg-black/70 text-[10px] font-mono text-white/80">Lead image · click to enlarge</span>
+                    </button>
                   </div>
                   
                   {/* Title and Meta */}

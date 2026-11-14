@@ -59,7 +59,7 @@ function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <section id="home" className="relative min-h-[70vh] flex items-center justify-center pt-28 pb-16 overflow-hidden">
       {/* faint drawing in the margin, like a sheet corner */}
       <div className="absolute -right-16 -bottom-16 opacity-[0.06] pointer-events-none text-primary">
         <CircuitBoard size={420} strokeWidth={1} />
@@ -113,7 +113,7 @@ function Hero() {
                 View My Work
               </Button>
             </ScrollLink>
-            <a href={getAssetUrl("/assets/Bhatnagar_Aryan_Resume.pdf")} download>
+            <a href={getAssetUrl("/assets/Aryan-Bhatnagar-Resume-2026.pdf")} download>
               <Button variant="outline" size="lg" className="rounded-sm px-8 py-6 text-base font-semibold border-border hover:bg-primary/5 hover:border-primary/50 transition-colors">
                 <Download className="mr-2 w-5 h-5" /> Resume
               </Button>
@@ -125,14 +125,6 @@ function Hero() {
             </ScrollLink>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-px bg-border border border-border max-w-3xl mx-auto">
-            {heroStats.map((stat) => (
-              <div key={stat.label} className="bg-background px-4 py-5">
-                <div className="font-display font-bold text-2xl text-foreground">{stat.value}</div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground mt-1.5">{stat.label}</div>
-              </div>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>
@@ -217,9 +209,17 @@ function About() {
 // --- Experience Section ---
 const experiences = [
   {
+    role: "Undergraduate Researcher, Soft Robotic Pillow Fabrication",
+    org: "Stevens Institute of Technology · Robotic Systems for Health Lab",
+    period: "Sep 2026 – Present",
+    icon: FlaskConical,
+    bullets: ["Design parametric, reusable mold assemblies for patient-specific soft robotic pillows.", "Resolved foam leakage and demolding failures through base-plate and tolerance revisions; developing foam-encapsulated pneumatic actuators."],
+    tags: ["SolidWorks", "Mold Design", "Soft Robotics"],
+  },
+  {
     role: "Research Assistant, Battery Thermal Management",
     org: "Stevens Institute of Technology",
-    period: "Apr 2026 – Present",
+    period: "Apr 2026 – Aug 2026",
     icon: FlaskConical,
     bullets: [
       "Designing a custom liquid cold plate in SolidWorks to hold an EV/aircraft battery below the 40 °C limit that guards against cell degradation and thermal runaway, dissipating a 500 W load through a 6-channel U-manifold sized for uniform flow.",
@@ -472,10 +472,9 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
-        <About />
+        <ProjectsSection />
         <Experience />
         <Skills />
-        <ProjectsSection />
         <Contact />
       </main>
       <Footer />
