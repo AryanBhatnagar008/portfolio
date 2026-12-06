@@ -16,7 +16,7 @@ function Router() {
 }
 
 function App() {
-  const isGitHubPages = import.meta.env.BASE_URL === "/portfolio/";
+  const isGitHubPages = window.location.pathname === "/portfolio" || window.location.pathname.startsWith("/portfolio/");
   
   return (
     <QueryClientProvider client={queryClient}>
