@@ -190,8 +190,6 @@ export const engineeringProjects: EngProject[] = [
     featured: true,
     tagline: "Leading the mechanical design of Stevens' VEXU robot: pneumatics, conveyor, and precision scoring.",
     images: [
-      "/assets/vexu/qualifier-robot.jpg",
-      "/assets/vexu/qualifier-field.jpg",
       "/assets/vexu/assembly.jpg",
       "/assets/vexu/bracket.jpg",
       "/assets/vexu/battery-mount.jpg",
@@ -213,15 +211,7 @@ export const engineeringProjects: EngProject[] = [
       "Prototyping cycles kept funded and on schedule across the season"
     ],
     materials: ["SolidWorks", "VEX Hardware", "Pneumatics", "3D-Printed Fixtures", "Sensors"],
-    skills: ["Mechanical Design Leadership", "Pneumatic Systems", "Tolerance Analysis", "Rapid Prototyping", "Budget Management"],
-    imageCaptions: [
-      { title: "At the VEX U qualifier", caption: "The DUCKZ robot on the field during the C2C VEX U qualifier." },
-      { title: "Qualifier field", caption: "A view across the field during the C2C VEX U qualifier, with the DUCKZ robots in play." },
-      { title: "Previous competition robot", caption: "The previous robot's mechanical assembly." },
-      { title: "Custom bracket", caption: "A closer look at one of the robot's mechanical components." },
-      { title: "Battery mount", caption: "A modular mount for securing the robot's battery." },
-      { title: "Robot rail", caption: "A structural rail and its mounting details." }
-    ]
+    skills: ["Mechanical Design Leadership", "Pneumatic Systems", "Tolerance Analysis", "Rapid Prototyping", "Budget Management"]
   },
   {
     id: "plant-pot",
