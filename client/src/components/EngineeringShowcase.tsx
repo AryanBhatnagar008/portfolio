@@ -43,7 +43,12 @@ export const engineeringProjects: EngProject[] = [
       "/assets/pillow-research/mold-assembly.webp",
       "/assets/pillow-research/mold-exploded.webp",
       "/assets/pillow-research/fabrication-setup.webp",
-      "/assets/pillow-research/system-concept.webp"
+      "/assets/pillow-research/system-concept.webp",
+      "/assets/pillow-research/mold-and-pattern.jpeg",
+      "/assets/pillow-research/foam-cast.jpeg",
+      "/assets/pillow-research/fixture-perforated-plate.png",
+      "/assets/pillow-research/fixture-lid.png",
+      "/assets/pillow-research/fixture-mold-cavity.png"
     ],
     duration: "Sep 2026 – Present",
     team: "Robotic Systems for Health Lab · Stevens Institute of Technology",
@@ -72,7 +77,12 @@ export const engineeringProjects: EngProject[] = [
       { title: "Reusable molding fixture", caption: "The assembled fixture uses a rigid base, modular mold walls, vertical alignment members, a perforated lid, and a metal back plate to contain foam expansion during curing." },
       { title: "Exploded mold architecture", caption: "The exploded view makes the fabrication logic visible: blue fixture parts and metal hardware are reused, while the red scan-derived inserts are the pieces that change with the patient geometry." },
       { title: "Full-pillow casting setup", caption: "The physical mold is assembled inside its aluminum frame with measuring cups, foam materials, and pneumatic test hardware staged nearby. The perforated plate applies distributed back pressure during cure." },
-      { title: "System-scale concept", caption: "Concept visualization—not a fabricated prototype—showing how multiple independently plumbed actuator modules could be distributed across a wedge-shaped support surface for regional pressure control." }
+      { title: "System-scale concept", caption: "Concept visualization—not a fabricated prototype—showing how multiple independently plumbed actuator modules could be distributed across a wedge-shaped support surface for regional pressure control." },
+      { title: "Mold and printed pattern", caption: "The physical mold alongside the modular 3D-printed head-and-neck pattern used in the fabrication process." },
+      { title: "Foam casting trial", caption: "A labeled foam casting trial showing the head-and-neck contour formed in the material." },
+      { title: "Perforated back-pressure plate", caption: "CAD view of the perforated plate and supporting frame used to control expansion during casting." },
+      { title: "Fixture and mold lid", caption: "The casting fixture with its lid in place, supported by the surrounding frame." },
+      { title: "Mold cavity", caption: "A transparent CAD view reveals the shaped mold cavity inside the fixture." }
     ]
   },
   {
@@ -181,6 +191,7 @@ export const engineeringProjects: EngProject[] = [
     tagline: "Leading the mechanical design of Stevens' VEXU robot: pneumatics, conveyor, and precision scoring.",
     images: [
       "/assets/vexu/assembly.jpg",
+      "/assets/vexu/qualifier-robot.jpg",
       "/assets/vexu/bracket.jpg",
       "/assets/vexu/battery-mount.jpg",
       "/assets/vexu/rail.jpg"
@@ -201,7 +212,14 @@ export const engineeringProjects: EngProject[] = [
       "Prototyping cycles kept funded and on schedule across the season"
     ],
     materials: ["SolidWorks", "VEX Hardware", "Pneumatics", "3D-Printed Fixtures", "Sensors"],
-    skills: ["Mechanical Design Leadership", "Pneumatic Systems", "Tolerance Analysis", "Rapid Prototyping", "Budget Management"]
+    skills: ["Mechanical Design Leadership", "Pneumatic Systems", "Tolerance Analysis", "Rapid Prototyping", "Budget Management"],
+    imageCaptions: [
+      { title: "Competition robot assembly", caption: "The team's competition robot and its mechanical assembly." },
+      { title: "At the VEX U qualifier", caption: "The DUCKZ robot on the field during the C2C VEX U qualifier." },
+      { title: "Custom bracket", caption: "A closer look at one of the robot's mechanical components." },
+      { title: "Battery mount", caption: "A modular mount for securing the robot's battery." },
+      { title: "Robot rail", caption: "A structural rail and its mounting details." }
+    ]
   },
   {
     id: "plant-pot",
