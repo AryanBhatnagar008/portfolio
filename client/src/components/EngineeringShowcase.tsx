@@ -192,6 +192,7 @@ export const engineeringProjects: EngProject[] = [
     images: [
       "/assets/vexu/assembly.jpg",
       "/assets/vexu/qualifier-robot.jpg",
+      "/assets/vexu/qualifier-field.jpg",
       "/assets/vexu/bracket.jpg",
       "/assets/vexu/battery-mount.jpg",
       "/assets/vexu/rail.jpg"
@@ -216,6 +217,7 @@ export const engineeringProjects: EngProject[] = [
     imageCaptions: [
       { title: "Competition robot assembly", caption: "The team's competition robot and its mechanical assembly." },
       { title: "At the VEX U qualifier", caption: "The DUCKZ robot on the field during the C2C VEX U qualifier." },
+      { title: "Qualifier field", caption: "A view across the field during the C2C VEX U qualifier, with the DUCKZ robots in play." },
       { title: "Custom bracket", caption: "A closer look at one of the robot's mechanical components." },
       { title: "Battery mount", caption: "A modular mount for securing the robot's battery." },
       { title: "Robot rail", caption: "A structural rail and its mounting details." }
